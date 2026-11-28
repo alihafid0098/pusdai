@@ -8,7 +8,7 @@
 
 <div class="admin-card">
 
-    <form method="POST" action="{{ $announcement->exists ? route('admin.announcement.update', $announcement) : route('admin.announcement.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ $announcement->exists ? route('admin.announcement.update', $announcement) : route('admin.announcement.store') }}">
         @csrf
         @if ($announcement->exists)
             @method('PUT')
@@ -22,6 +22,15 @@
         <div class="form-group">
             <label for="isi">Isi Informasi *</label>
             <textarea id="isi" name="isi" rows="5" required maxlength="1000" placeholder="Tulis informasi singkat yang akan tampil di beranda...">{{ old('isi', $announcement->isi) }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="gambar">Gambar Informasi (opsional)</label>
+            <input type="file" id="gambar" name="gambar" accept="image/jpeg,image/png,image/webp">
+            <small>Format JPG, PNG, atau WEBP. Maksimal 5 MB.</small>
+            @if ($announcement->gambar)
+                <img class="announcement-image-preview" src="{{ asset('storage/' . $announcement->gambar) }}" alt="Gambar informasi saat ini">
+            @endif
         </div>
 
         <div class="form-checks">
