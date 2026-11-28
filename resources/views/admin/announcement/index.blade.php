@@ -20,6 +20,7 @@
             <table class="admin-table">
                 <thead>
                     <tr>
+                        <th>Gambar</th>
                         <th>Judul</th>
                         <th>Isi</th>
                         <th>Status</th>
@@ -29,6 +30,13 @@
                 <tbody>
                     @foreach ($announcements as $announcement)
                         <tr>
+                            <td>
+                                @if ($announcement->gambar)
+                                    <img class="announcement-list-image" src="{{ asset('storage/' . $announcement->gambar) }}" alt="">
+                                @else
+                                    <span class="admin-hint">—</span>
+                                @endif
+                            </td>
                             <td><strong>{{ $announcement->judul }}</strong></td>
                             <td>{{ \Illuminate\Support\Str::limit($announcement->isi, 90) }}</td>
                             <td>
