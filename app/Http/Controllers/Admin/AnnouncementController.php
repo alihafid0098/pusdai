@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
 {
@@ -35,7 +36,13 @@ class AnnouncementController extends Controller
 
     public function update(Request $request, Announcement $announcement)
     {
-        $announcement->update($this->validated($request));
+        $previousImage = $announcement->gambar;
+        $data = $this->validated($request);
+        $announcement->update($data);
+
+        if (!empty($data['gambar']) && $previousImage) {
+            Storage::disk('public')->delete($previousImage);
+        }
 
         return redirect()->route('admin.announcement.index')
             ->with('status', 'Informasi berhasil diperbarui.');
@@ -43,6 +50,10 @@ class AnnouncementController extends Controller
 
     public function destroy(Announcement $announcement)
     {
+        if ($announcement->gambar) {
+            Storage::disk('public')->delete($announcement->gambar);
+        }
+
         $announcement->delete();
 
         return redirect()->route('admin.announcement.index')
@@ -54,7 +65,14 @@ class AnnouncementController extends Controller
         $data = $request->validate([
             'judul' => ['required', 'string', 'max:150'],
             'isi' => ['required', 'string', 'max:1000'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('announcements', 'public');
+        } else {
+            unset($data['gambar']);
+        }
 
         $data['is_active'] = $request->boolean('is_active');
 
