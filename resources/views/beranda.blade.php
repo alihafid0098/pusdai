@@ -9,8 +9,13 @@
         <div class="home-announcements-inner">
             @foreach ($announcements as $info)
                 <div class="home-announcement-item">
-                    <strong>{{ $info->judul }}</strong>
-                    <span>{{ \Illuminate\Support\Str::limit($info->isi, 120) }}</span>
+                    @if ($info->gambar)
+                        <img class="home-announcement-image" src="{{ asset('storage/' . $info->gambar) }}" alt="" loading="lazy">
+                    @endif
+                    <div class="home-announcement-copy">
+                        <strong>{{ $info->judul }}</strong>
+                        <span>{{ \Illuminate\Support\Str::limit($info->isi, 120) }}</span>
+                    </div>
                 </div>
             @endforeach
         </div>
@@ -27,8 +32,8 @@
     <div class="home-hero-background">
 
         <img
-            src="{{ asset('images/arsitektur1.jpeg') }}"
-            alt="Masjid Pusdai Jawa Barat"
+            src="{{ asset('images/pengajian-assalam-di-masjid.jpeg') }}"
+            alt="Jamaah mengikuti pengajian di Masjid Pusdai Jawa Barat"
         >
 
         <div class="home-hero-overlay"></div>
