@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AgendaController extends Controller
 {
@@ -35,7 +36,13 @@ class AgendaController extends Controller
 
     public function update(Request $request, Agenda $agenda)
     {
-        $agenda->update($this->validated($request));
+        $data = $this->validated($request);
+        $oldPoster = $agenda->gambar;
+        $agenda->update($data);
+
+        if ($oldPoster && isset($data['gambar'])) {
+            Storage::disk('public')->delete($oldPoster);
+        }
 
         return redirect()->route('admin.agenda.index')
             ->with('status', 'Agenda berhasil diperbarui.');
@@ -43,6 +50,10 @@ class AgendaController extends Controller
 
     public function destroy(Agenda $agenda)
     {
+        if ($agenda->gambar) {
+            Storage::disk('public')->delete($agenda->gambar);
+        }
+
         $agenda->delete();
 
         return redirect()->route('admin.agenda.index')
@@ -60,10 +71,15 @@ class AgendaController extends Controller
             'lokasi' => ['nullable', 'string', 'max:120'],
             'tanggal' => ['nullable', 'date'],
             'ringkasan' => ['nullable', 'string', 'max:1000'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $data['is_rutin'] = $request->boolean('is_rutin');
         $data['is_published'] = $request->boolean('is_published');
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('agenda', 'public');
+        }
 
         return $data;
     }
