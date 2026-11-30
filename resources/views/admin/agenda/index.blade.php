@@ -20,6 +20,7 @@
             <table class="admin-table">
                 <thead>
                     <tr>
+                        <th>Poster</th>
                         <th>Judul</th>
                         <th>Jenis</th>
                         <th>Jadwal</th>
@@ -31,6 +32,13 @@
                 <tbody>
                     @foreach ($agendas as $agenda)
                         <tr>
+                            <td>
+                                @if ($agenda->gambar)
+                                    <img src="{{ asset('storage/' . $agenda->gambar) }}" alt="Poster {{ $agenda->judul }}" style="width: 64px; height: 80px; object-fit: cover; border-radius: 6px">
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td>
                                 <strong>{{ $agenda->judul }}</strong>
                                 @if ($agenda->pemateri)

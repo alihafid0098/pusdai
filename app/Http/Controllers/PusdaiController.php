@@ -6,17 +6,12 @@ class PusdaiController extends Controller
 {
     public function beranda()
     {
-        $announcements = \App\Models\Announcement::where('is_active', true)
-            ->latest()
-            ->take(3)
-            ->get();
-
         $beritaTerbaru = \App\Models\Article::terbit()
             ->latest('published_at')
             ->take(3)
             ->get();
 
-        return view('beranda', compact('announcements', 'beritaTerbaru'));
+        return view('beranda', compact('beritaTerbaru'));
     }
 
     public function sejarah()

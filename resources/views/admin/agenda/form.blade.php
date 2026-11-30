@@ -8,7 +8,7 @@
 
 <div class="admin-card">
 
-    <form method="POST" action="{{ $agenda->exists ? route('admin.agenda.update', $agenda) : route('admin.agenda.store') }}">
+    <form method="POST" enctype="multipart/form-data" action="{{ $agenda->exists ? route('admin.agenda.update', $agenda) : route('admin.agenda.store') }}">
         @csrf
         @if ($agenda->exists)
             @method('PUT')
@@ -63,6 +63,18 @@
         <div class="form-group">
             <label for="ringkasan">Ringkasan / Keterangan</label>
             <textarea id="ringkasan" name="ringkasan" rows="4" maxlength="1000">{{ old('ringkasan', $agenda->ringkasan) }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="gambar">Poster Agenda / Kajian (opsional)</label>
+            <input type="file" id="gambar" name="gambar" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <small>Unggah poster JPG, PNG, atau WEBP. Maksimal 5 MB. Jika dikosongkan, poster lama tetap digunakan.</small>
+            @if ($agenda->gambar)
+                <div style="margin-top: 12px">
+                    <img src="{{ asset('storage/' . $agenda->gambar) }}" alt="Poster {{ $agenda->judul }}" style="max-width: 320px; max-height: 360px; object-fit: contain; border-radius: 10px">
+                </div>
+            @endif
+            @error('gambar') <small class="form-error">{{ $message }}</small> @enderror
         </div>
 
         <div class="form-checks">

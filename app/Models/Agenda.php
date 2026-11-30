@@ -15,6 +15,7 @@ class Agenda extends Model
         'lokasi',
         'tanggal',
         'ringkasan',
+        'gambar',
         'is_rutin',
         'is_published',
     ];
