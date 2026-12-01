@@ -272,9 +272,78 @@
 </section>
 
 
-{{-- =====================================================
-    EVENTS SECTION
-===================================================== --}}
+{{-- AGENDA DAN KAJIAN --}}
+<section class="home-agenda" id="agenda">
+    <div class="home-container">
+        <div class="home-section-heading">
+            <div>
+                <div class="home-section-label">Agenda &amp; Kegiatan</div>
+                <h2>Agenda Terdekat</h2>
+                <p>Informasi kegiatan PUSDAI dan jadwal kajian mingguan.</p>
+            </div>
+            <a href="{{ route('agenda') }}" class="home-section-link">
+                Lihat Semua Agenda <i data-lucide="arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="home-agenda-subsection">
+            <h3>Kegiatan PUSDAI</h3>
+            @if ($agendaBeranda->isEmpty())
+                <p class="home-agenda-empty">Belum ada kegiatan yang dijadwalkan. Informasi terbaru akan ditampilkan di sini.</p>
+            @else
+                <div class="home-agenda-grid">
+                    @foreach ($agendaBeranda as $kegiatan)
+                        <article class="home-agenda-card">
+                            @if ($kegiatan->gambar)
+                                <img class="home-agenda-poster" src="{{ asset('storage/' . $kegiatan->gambar) }}" alt="Poster {{ $kegiatan->judul }}" loading="lazy">
+                            @else
+                                <div class="home-agenda-placeholder"><i data-lucide="calendar-days"></i></div>
+                            @endif
+                            <div class="home-agenda-card-body">
+                                <span class="home-agenda-category">{{ $kegiatan->kategori }}</span>
+                                <h4>{{ $kegiatan->judul }}</h4>
+                                @if ($kegiatan->ringkasan)
+                                    <p>{{ \Illuminate\Support\Str::limit($kegiatan->ringkasan, 120) }}</p>
+                                @endif
+                                <div class="home-agenda-meta">
+                                    @if ($kegiatan->tanggal)<span><i data-lucide="calendar-days"></i>{{ $kegiatan->tanggal->translatedFormat('d M Y') }}</span>@endif
+                                    @if ($kegiatan->waktu)<span><i data-lucide="clock-3"></i>{{ $kegiatan->waktu }}</span>@endif
+                                    @if ($kegiatan->lokasi)<span><i data-lucide="map-pin"></i>{{ $kegiatan->lokasi }}</span>@endif
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        <div class="home-agenda-subsection home-weekly-section">
+            <h3>Jadwal Kajian Mingguan</h3>
+            @if ($kajianBeranda->isEmpty())
+                <p class="home-agenda-empty">Jadwal kajian mingguan belum ditambahkan oleh admin.</p>
+            @else
+                <div class="home-weekly-grid">
+                    @foreach ($kajianBeranda as $kajian)
+                        <article class="home-weekly-card">
+                            <div class="home-weekly-day">{{ $kajian->hari ?: 'Kajian Rutin' }}</div>
+                            <div class="home-weekly-details">
+                                <h4>{{ $kajian->judul }}</h4>
+                                @if ($kajian->pemateri)<p>{{ $kajian->pemateri }}</p>@endif
+                                <div class="home-agenda-meta">
+                                    @if ($kajian->waktu)<span><i data-lucide="clock-3"></i>{{ $kajian->waktu }}</span>@endif
+                                    @if ($kajian->lokasi)<span><i data-lucide="map-pin"></i>{{ $kajian->lokasi }}</span>@endif
+                                </div>
+                            </div>
+                            @if ($kajian->gambar)
+                                <img src="{{ asset('storage/' . $kajian->gambar) }}" alt="Poster {{ $kajian->judul }}" loading="lazy">
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+</section>
 
 @if (isset($beritaTerbaru) && $beritaTerbaru->isNotEmpty())
 <section class="news-section home-news-section">
