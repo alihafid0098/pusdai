@@ -7,9 +7,9 @@
 
     <title>@yield('title', 'PUSDAI Jawa Barat')</title>
 
-    <link rel="stylesheet" href="{{ asset('css/pusdai.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pusdai.css') }}?v={{ md5_file(public_path('css/pusdai.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v={{ md5_file(public_path('css/chat-widget.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v={{ md5_file(public_path('css/animations.css')) }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
