@@ -7134,3 +7134,211 @@ section {
         max-height: 280px;
     }
 }
+
+
+/* Center the homepage contact details within their columns */
+.home-contact-item {
+    align-items: center;
+    justify-content: center;
+}
+
+.home-contact-item > div:last-child {
+    text-align: center;
+}
+
+/* Dynamic homepage agenda and weekly study cards */
+.home-agenda {
+    padding: 76px 0;
+    background: #fafafa;
+}
+
+.home-agenda .home-section-heading {
+    margin-bottom: 38px;
+}
+
+.home-agenda-subsection + .home-agenda-subsection {
+    margin-top: 42px;
+}
+
+.home-agenda-subsection > h3 {
+    margin: 0 0 18px;
+    color: #14532d;
+    font-size: 24px;
+}
+
+.home-agenda-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-agenda-card,
+.home-weekly-card {
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .05);
+}
+
+.home-agenda-poster {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #f3f4f6;
+}
+
+.home-agenda-placeholder {
+    display: grid;
+    height: 150px;
+    place-items: center;
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.home-agenda-placeholder svg {
+    width: 42px;
+    height: 42px;
+}
+
+.home-agenda-card-body {
+    padding: 20px;
+}
+
+.home-agenda-category {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: #166534;
+    background: #dcfce7;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.home-agenda-card h4,
+.home-weekly-card h4 {
+    margin: 12px 0 8px;
+    color: #14532d;
+    font-size: 19px;
+}
+
+.home-agenda-card-body > p,
+.home-weekly-details > p {
+    margin: 0 0 14px;
+    color: #525252;
+    line-height: 1.6;
+}
+
+.home-agenda-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 16px;
+    color: #525252;
+    font-size: 13px;
+}
+
+.home-agenda-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.home-agenda-meta svg {
+    width: 15px;
+    height: 15px;
+    color: #15803d;
+    flex: 0 0 auto;
+}
+
+.home-agenda-empty {
+    padding: 22px;
+    border: 1px dashed #bbf7d0;
+    border-radius: 12px;
+    color: #525252;
+    background: #fff;
+}
+
+.home-weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.home-weekly-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+}
+
+.home-weekly-day {
+    min-width: 92px;
+    padding: 12px 10px;
+    border-radius: 10px;
+    color: white;
+    background: #15803d;
+    font-weight: 700;
+    text-align: center;
+}
+
+.home-weekly-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-weekly-card h4 {
+    margin-top: 0;
+}
+
+.home-weekly-card > img {
+    width: 72px;
+    height: 90px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+@media (max-width: 800px) {
+    .home-agenda-grid,
+    .home-weekly-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home-contact-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-agenda {
+        padding: 52px 0;
+    }
+
+    .home-agenda-grid,
+    .home-weekly-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-weekly-card {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .home-weekly-day {
+        min-width: 78px;
+        font-size: 13px;
+    }
+
+    .home-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-contact-item {
+        justify-content: flex-start;
+    }
+
+    .home-contact-item > div:last-child {
+        text-align: left;
+    }
+}
