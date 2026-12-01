@@ -41,12 +41,8 @@
         <div class="form-row">
             <div class="form-group">
                 <label for="hari">Hari (untuk kajian rutin)</label>
-                <select id="hari" name="hari">
-                    <option value="">-</option>
-                    @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu', 'Ahad'] as $hari)
-                        <option value="{{ $hari }}" @selected(old('hari', $agenda->hari) === $hari)>{{ $hari }}</option>
-                    @endforeach
-                </select>
+                <input type="text" id="hari" name="hari" value="{{ old('hari', $agenda->hari) }}" placeholder="Senin atau Kamis (pekan pertama)" maxlength="60">
+                <small>Isi hari pelaksanaan. Untuk jadwal berkala, tambahkan keterangan pekan/bulan di Ringkasan.</small>
             </div>
 
             <div class="form-group">
