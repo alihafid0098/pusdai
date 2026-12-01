@@ -6,12 +6,31 @@ class PusdaiController extends Controller
 {
     public function beranda()
     {
+        $agendaBeranda = \App\Models\Agenda::kegiatan()
+            ->terbit()
+            ->where(function ($query) {
+                $query->whereNull('tanggal')
+                    ->orWhereDate('tanggal', '>=', today());
+            })
+            ->orderByRaw('tanggal IS NULL')
+            ->orderBy('tanggal')
+            ->take(3)
+            ->get();
+
+        $urutanHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu', 'Ahad'];
+        $kajianBeranda = \App\Models\Agenda::rutin()
+            ->terbit()
+            ->get()
+            ->sortBy(fn ($item) => array_search($item->hari, $urutanHari, true) === false ? 99 : array_search($item->hari, $urutanHari, true))
+            ->take(4)
+            ->values();
+
         $beritaTerbaru = \App\Models\Article::terbit()
             ->latest('published_at')
             ->take(3)
             ->get();
 
-        return view('beranda', compact('beritaTerbaru'));
+        return view('beranda', compact('agendaBeranda', 'kajianBeranda', 'beritaTerbaru'));
     }
 
     public function sejarah()
