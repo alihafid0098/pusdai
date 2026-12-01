@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
-use App\Models\Announcement;
+use App\Models\Article;
+use App\Models\Gallery;
 
 class DashboardController extends Controller
 {
@@ -12,10 +13,11 @@ class DashboardController extends Controller
     {
         return view('admin.dashboard', [
             'totalAgenda' => Agenda::count(),
-            'totalKajian' => Agenda::where('is_rutin', true)->count(),
-            'totalKegiatan' => Agenda::where('is_rutin', false)->count(),
-            'totalPengumuman' => Announcement::where('is_active', true)->count(),
-            'agendaTerbaru' => Agenda::latest('updated_at')->take(5)->get(),
+            'totalKajian' => Agenda::rutin()->count(),
+            'totalKegiatan' => Agenda::kegiatan()->count(),
+            'totalBerita' => Article::count(),
+            'totalGaleri' => Gallery::count(),
+            'agendaTerbaru' => Agenda::latest('updated_at')->take(6)->get(),
         ]);
     }
 }
