@@ -722,7 +722,7 @@
                     </div>
 
                     <div class="home-contact-text">
-                        Jl. Diponegoro No. 63, Bandung
+                        Jl. Diponegoro No. 63, Cihaur Geulis, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40122
                     </div>
 
                 </div>
