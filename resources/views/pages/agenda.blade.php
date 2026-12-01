@@ -56,6 +56,10 @@
                             <p class="jadwal-ustadz">{{ $kajian->pemateri }}</p>
                         @endif
 
+                        @if ($kajian->ringkasan)
+                            <p class="jadwal-desc">{{ $kajian->ringkasan }}</p>
+                        @endif
+
                         <ul>
                             @if ($kajian->waktu)
                                 <li>{{ $kajian->waktu }}</li>
