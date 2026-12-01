@@ -73,9 +73,5 @@ Route::prefix('admin')->group(function () {
             ->except(['show'])
             ->parameters(['galeri' => 'gallery'])
             ->names('admin.gallery');
-        Route::resource('informasi', AdminAnnouncementController::class)
-            ->except(['show'])
-            ->parameters(['informasi' => 'announcement'])
-            ->names('admin.announcement');
     });
 });
