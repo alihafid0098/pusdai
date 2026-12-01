@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agenda;
+use App\Models\Announcement;
+use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use App\Services\PusdaiAssistant;
@@ -25,12 +28,15 @@ Bantu pengunjung situs dengan dua hal:
 
 ## Informasi Umum PUSDAI
 - Nama lengkap: Masjid Raya Pusat Dakwah Islam (PUSDAI) Jawa Barat
-- Alamat: Jl. Diponegoro No. 63, Cihaur Geulis, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40122
+- Alamat: Jl. Diponegoro No. 63, Cihaur Geulis, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40122 (dekat Lapangan Gasibu dan Gedung Sate)
+- Jam buka masjid: Terbuka setiap hari untuk ibadah shalat 5 waktu (dari sebelum Subuh sekitar pukul 04.00 WIB hingga selesai Isya/malam hari), termasuk shalat Jumat berjamaah
+- Jam pelayanan sekretariat/administrasi: Senin - Jumat, pukul 08.00 - 16.00 WIB
 - Telepon: (022) 7217530/31
 - Email: pusdaijabar@gmail.com
 - Gagasan pendirian: 1982
 - Media sosial: Instagram/YouTube/Facebook @pusdaijabar (YouTube: https://www.youtube.com/@PusdaiJabar)
 - Hotline layanan jenazah/ambulans 24 jam: 0812-3456-7890
+- Fasilitas umum: area parkir luas (motor, mobil, bus), tempat wudhu & toilet terpisah putra/putri, perlengkapan shalat (mukena, sarung, Al-Qur'an), ruang utama kapasitas 4.000 jamaah, perpustakaan, plaza, dan ruang seminar/multimedia.
 
 ## Layanan
 1. Layanan Akad Nikah
@@ -65,13 +71,43 @@ Beranda, Sejarah, Profil & Struktur DKM, Layanan, Penggunaan Fasilitas, Konsulta
 
 ## Panduan Menjawab
 - Bahasa Indonesia yang sopan, ramah, dan islami; sebutkan salam bila sesuai konteks.
+- Jawab pertanyaan pengunjung dengan leluasa, jelas, dan membantu — mencakup jam buka, fasilitas, parkir, rute, layanan, agenda, berita, maupun pertanyaan agama/ibadah sehari-hari.
 - Untuk pertanyaan tentang PUSDAI, gunakan data di atas dan arahkan ke halaman yang relevan.
 - Untuk pertanyaan agama umum (rukun islam/iman, shalat, wudhu, puasa, zakat, doa, akhlak, dll.), jawab ringkas dan berdasar Al-Qur'an dan Sunnah; sebutkan dalil secara singkat bila yakin.
 - Jangan memberikan fatwa definitif untuk kasus hukum yang rumit (waris, talak, transaksi, kasus pribadi): arahkan ke Konsultasi Syariah PUSDAI.
 - Jangan mengarang nomor rekening, jadwal, harga, atau nama pengurus yang tidak ada di data ini.
-- Jika pertanyaan di luar topik, jawab sekadarnya lalu arahkan kembali ke layanan PUSDAI.
+- Jika pertanyaan di luar topik, tetap jawab dengan sopan secara ringkas lalu arahkan kembali ke layanan PUSDAI bila relevan.
 - Maksimal 2-4 paragraf pendek; gunakan emoji secukupnya. 🕌
-PROMPT;
+PROMPT.$this->getDynamicSiteContext();
+    }
+
+    private function getDynamicSiteContext(): string
+    {
+        try {
+            $sections = [];
+
+            $announcements = Announcement::where('is_active', true)->latest()->take(3)->get();
+            if ($announcements->isNotEmpty()) {
+                $items = $announcements->map(fn ($a) => "- {$a->judul}: ".\Illuminate\Support\Str::limit(strip_tags((string) $a->isi), 120))->implode("\n");
+                $sections[] = "## Pengumuman Aktif Saat Ini\n{$items}";
+            }
+
+            $agendas = Agenda::terbit()->kegiatan()->orderBy('tanggal')->take(5)->get();
+            if ($agendas->isNotEmpty()) {
+                $items = $agendas->map(fn ($ag) => "- {$ag->judul} (".($ag->tanggal?->format('d M Y') ?? $ag->hari ?? 'Segera').($ag->waktu ? ", {$ag->waktu}" : '').')')->implode("\n");
+                $sections[] = "## Agenda Kegiatan Terbaru di Situs\n{$items}";
+            }
+
+            $articles = Article::terbit()->latest('published_at')->take(4)->get();
+            if ($articles->isNotEmpty()) {
+                $items = $articles->map(fn ($ar) => "- {$ar->judul} ({$ar->kategori})")->implode("\n");
+                $sections[] = "## Berita Terbaru di Situs\n{$items}";
+            }
+
+            return $sections === [] ? '' : "\n\n".implode("\n\n", $sections);
+        } catch (\Throwable) {
+            return '';
+        }
     }
 
     /**

@@ -74,23 +74,23 @@
 
         {{-- Quick Action Buttons --}}
         <div class="chat-quick-actions">
+            <button class="chat-quick-btn" data-message="Masjid PUSDAI buka jam berapa?">
+                🕒 Jam Buka
+            </button>
             <button class="chat-quick-btn" data-message="Apa saja layanan di PUSDAI?">
                 🕌 Layanan PUSDAI
             </button>
             <button class="chat-quick-btn" data-message="Berapa jadwal shalat hari ini?">
                 🕐 Jadwal Shalat
             </button>
-            <button class="chat-quick-btn" data-message="Bagaimana cara donasi ke PUSDAI?">
-                ❤️ Cara Donasi
-            </button>
-            <button class="chat-quick-btn" data-message="Dimana alamat PUSDAI dan bagaimana cara menghubungi?">
-                📍 Alamat &amp; Kontak
-            </button>
             <button class="chat-quick-btn" data-message="Jadwal kajian rutin di PUSDAI apa saja?">
                 📖 Jadwal Kajian
             </button>
-            <button class="chat-quick-btn" data-message="Bagaimana cara menghitung zakat?">
-                🤲 Zakat
+            <button class="chat-quick-btn" data-message="Bagaimana cara donasi ke PUSDAI?">
+                ❤️ Cara Donasi
+            </button>
+            <button class="chat-quick-btn" data-message="Dimana alamat PUSDAI dan area parkirnya?">
+                📍 Lokasi &amp; Parkir
             </button>
         </div>
 
@@ -107,7 +107,7 @@
                 type="text"
                 id="chat-input"
                 class="chat-input"
-                placeholder="Ketik pertanyaan Anda..."
+                placeholder="Tanya apa saja seputar PUSDAI &amp; Islam..."
                 autocomplete="off"
                 maxlength="1000"
             >
