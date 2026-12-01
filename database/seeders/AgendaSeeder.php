@@ -9,6 +9,9 @@ class AgendaSeeder extends Seeder
 {
     public function run(): void
     {
+        Agenda::where('judul', 'Aqidah Akhlaq')->where('is_rutin', true)->update(['judul' => 'Aqidah Akhlak']);
+        Agenda::where('judul', 'Irsyad Tazkiyyah')->where('is_rutin', true)->update(['judul' => 'Irsyad Tazkiyah']);
+
         $kajian = [
             ['Qur\'an Tahsin', 'Dendi Abdul Aziz', 'Senin', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Senin. Terbuka untuk umum dan gratis.'],
             ['Qur\'an Essentia', 'Fajrin Nurul Haq', 'Selasa', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Selasa. Terbuka untuk umum dan gratis.'],
