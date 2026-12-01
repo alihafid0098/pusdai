@@ -22,7 +22,7 @@ class PusdaiController extends Controller
             ->terbit()
             ->get()
             ->sortBy(fn ($item) => array_search($item->hari, $urutanHari, true) === false ? 99 : array_search($item->hari, $urutanHari, true))
-            ->take(4)
+            ->take(8)
             ->values();
 
         $beritaTerbaru = \App\Models\Article::terbit()
