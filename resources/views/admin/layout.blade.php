@@ -9,53 +9,52 @@
 <body>
 
 <div class="admin-shell">
-
     <aside class="admin-sidebar">
-
-        <div class="admin-brand">
-            <span class="admin-brand-mark">P</span>
-            <div>
-                <strong>PUSDAI Admin</strong>
+        <a class="admin-brand" href="{{ route('admin.dashboard') }}">
+            <img src="{{ asset('images/pusdai-icon.png') }}" alt="Logo PUSDAI">
+            <span>
+                <strong>PUSDAI ADMIN</strong>
                 <small>Panel Pengelolaan</small>
-            </div>
-        </div>
+            </span>
+        </a>
 
-        <nav class="admin-nav">
+        <nav class="admin-nav" aria-label="Navigasi admin">
+            <span class="admin-nav-label">MENU UTAMA</span>
             <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                Dashboard
+                <span class="admin-nav-icon" aria-hidden="true">⌂</span> Dashboard
             </a>
+
+            <span class="admin-nav-label">KONTEN</span>
             <a href="{{ route('admin.agenda.index') }}" class="{{ request()->routeIs('admin.agenda.*') ? 'active' : '' }}">
-                Agenda &amp; Kajian
+                <span class="admin-nav-icon" aria-hidden="true">▦</span> Agenda &amp; Kajian
             </a>
             <a href="{{ route('admin.article.index') }}" class="{{ request()->routeIs('admin.article.*') ? 'active' : '' }}">
-                Berita &amp; Artikel
+                <span class="admin-nav-icon" aria-hidden="true">▤</span> Berita &amp; Artikel
             </a>
             <a href="{{ route('admin.gallery.index') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">
-                Galeri Foto
-            </a>
-            <a href="{{ route('admin.announcement.index') }}" class="{{ request()->routeIs('admin.announcement.*') ? 'active' : '' }}">
-                Informasi Beranda
-            </a>
-            <a href="{{ route('beranda') }}" target="_blank" rel="noopener">
-                Lihat Situs ↗
+                <span class="admin-nav-icon" aria-hidden="true">▧</span> Galeri Foto
             </a>
         </nav>
 
-        <form method="POST" action="{{ route('admin.logout') }}" class="admin-logout">
-            @csrf
-            <button type="submit">Keluar</button>
-        </form>
-
+        <div class="admin-sidebar-bottom">
+            <a href="{{ route('beranda') }}" target="_blank" rel="noopener" class="admin-public-link">↗ Lihat situs publik</a>
+            <form method="POST" action="{{ route('admin.logout') }}" class="admin-logout">
+                @csrf
+                <button type="submit">Keluar dari admin</button>
+            </form>
+        </div>
     </aside>
 
     <main class="admin-main">
-
         <header class="admin-topbar">
-            <div>
+            <div class="admin-topbar-title">
                 <h1>@yield('heading', 'Dashboard')</h1>
                 <p>@yield('subheading', 'Kelola konten PUSDAI Jawa Barat')</p>
             </div>
-            <div class="admin-user">{{ auth()->user()->name ?? 'Admin' }}</div>
+            <div class="admin-topbar-meta">
+                <span class="admin-date">{{ now()->format('d M Y') }}</span>
+                <span class="admin-user">{{ auth()->user()->name ?? 'Admin' }}</span>
+            </div>
         </header>
 
         @if (session('status'))
@@ -74,9 +73,7 @@
         @endif
 
         @yield('content')
-
     </main>
-
 </div>
 
 </body>

@@ -5,7 +5,6 @@ use App\Http\Controllers\PusdaiController;
 use App\Http\Controllers\ChatAiController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
-use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -73,9 +72,5 @@ Route::prefix('admin')->group(function () {
             ->except(['show'])
             ->parameters(['galeri' => 'gallery'])
             ->names('admin.gallery');
-        Route::resource('informasi', AdminAnnouncementController::class)
-            ->except(['show'])
-            ->parameters(['informasi' => 'announcement'])
-            ->names('admin.announcement');
     });
 });

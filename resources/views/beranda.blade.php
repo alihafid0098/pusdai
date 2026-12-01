@@ -329,6 +329,7 @@
                             <div class="home-weekly-details">
                                 <h4>{{ $kajian->judul }}</h4>
                                 @if ($kajian->pemateri)<p>{{ $kajian->pemateri }}</p>@endif
+                                @if ($kajian->ringkasan)<p class="home-weekly-note">{{ $kajian->ringkasan }}</p>@endif
                                 <div class="home-agenda-meta">
                                     @if ($kajian->waktu)<span><i data-lucide="clock-3"></i>{{ $kajian->waktu }}</span>@endif
                                     @if ($kajian->lokasi)<span><i data-lucide="map-pin"></i>{{ $kajian->lokasi }}</span>@endif

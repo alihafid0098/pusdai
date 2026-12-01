@@ -9,18 +9,21 @@ class AgendaSeeder extends Seeder
 {
     public function run(): void
     {
+        Agenda::where('judul', 'Aqidah Akhlaq')->where('is_rutin', true)->update(['judul' => 'Aqidah Akhlak']);
+        Agenda::where('judul', 'Irsyad Tazkiyyah')->where('is_rutin', true)->update(['judul' => 'Irsyad Tazkiyah']);
+
         $kajian = [
-            ['Qur\'an Tahsin', 'Ust. Denoi Abdul Aziz', 'Senin', '09.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI'],
-            ['Qur\'an Essentia', 'Ust. Fajrin Nurul Haq', 'Selasa', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI'],
-            ['Qur\'an Pra Tahsin', 'Ust. Eko Safar Hardianto', 'Selasa', '13.00 – 14.30 WIB (Multimedia) & 15.00 – 16.00 WIB (Ruang Kecil Lt. 3)', 'Ruang Multimedia PUSDAI'],
-            ['Talk Show Dhuha', 'Kajian Dhuha interaktif', 'Kamis', '07.00 – 07.45 WIB', 'Ruang Multimedia PUSDAI'],
-            ['Fiqih Ibadah', 'Ust. Ramdan Fauzi', 'Kamis', '07.30 – 10.00 WIB', 'Ruang Multimedia PUSDAI'],
-            ['Irsyad Tazkiyyah', 'Kajian tazkiyah (pekan ke-3)', 'Kamis', '09.00 – 11.00 WIB', 'Ruang PUSDAI Jawa Barat'],
-            ['Bahasa Arab Al-Qur\'an', 'Ust. Fathurrahman M. Basyari', 'Jum\'at', '08.30 – 10.00 WIB', 'Ruang Multimedia PUSDAI'],
-            ['Aqidah Akhlaq', 'Ust. Reza Noor Umboro', 'Sabtu', '09.00 – 11.00 WIB', 'Ruang Multimedia PUSDAI'],
+            ['Qur\'an Tahsin', 'Dendi Abdul Aziz', 'Senin', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Senin. Terbuka untuk umum dan gratis.'],
+            ['Qur\'an Essentia', 'Fajrin Nurul Haq', 'Selasa', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Selasa. Terbuka untuk umum dan gratis.'],
+            ['Qur\'an Pra Tahsin', 'Eko Safar Hardianto', 'Rabu', '13.00 – 14.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Rabu. Terbuka untuk umum dan gratis.'],
+            ['Fiqih Ibadah', 'Ramdan Fauzi', 'Kamis', '08.30 – 10.00 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Kamis. Terbuka untuk umum dan gratis.'],
+            ['Bahasa Arab Al-Qur\'an', 'Fathurrahman M. Basyari', 'Pekan ke-2 & ke-4', '08.30 – 10.00 WIB', 'Ruang Multimedia PUSDAI', 'Kajian berlangsung pada pekan ke-2 dan ke-4 setiap bulan. Terbuka untuk umum dan gratis.'],
+            ['Aqidah Akhlak', 'Reza Noor Umboro', 'Sabtu', '10.00 – 11.30 WIB', 'Ruang Multimedia PUSDAI', 'Setiap Sabtu. Terbuka untuk umum dan gratis.'],
+            ['Talk Show Dhuha', null, 'Kamis', '09.00 – 11.00 WIB', 'Area Selatan PUSDAI Jawa Barat', 'Kamis pekan pertama setiap bulan. Terbuka untuk umum dan gratis.'],
+            ['Irsyad Tazkiyah', null, 'Kamis', '09.00 – 11.00 WIB', 'Ruang Multimedia PUSDAI', 'Kamis pekan terakhir setiap bulan. Terbuka untuk umum dan gratis.'],
         ];
 
-        foreach ($kajian as [$judul, $pemateri, $hari, $waktu, $lokasi]) {
+        foreach ($kajian as [$judul, $pemateri, $hari, $waktu, $lokasi, $ringkasan]) {
             Agenda::updateOrCreate(
                 ['judul' => $judul, 'is_rutin' => true],
                 [
@@ -29,7 +32,7 @@ class AgendaSeeder extends Seeder
                     'hari' => $hari,
                     'waktu' => $waktu,
                     'lokasi' => $lokasi,
-                    'ringkasan' => 'Kajian rutin PUSDAI Jawa Barat, terbuka untuk umum dan gratis.',
+                    'ringkasan' => $ringkasan,
                     'is_published' => true,
                 ]
             );

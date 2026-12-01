@@ -7356,3 +7356,19 @@ section {
         text-align: left;
     }
 }
+
+
+/* Kajian schedule recurrence notes */
+.jadwal-desc {
+    margin: 0 0 14px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.home-weekly-note {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}

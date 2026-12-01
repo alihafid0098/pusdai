@@ -66,7 +66,7 @@ class AgendaController extends Controller
             'judul' => ['required', 'string', 'max:150'],
             'kategori' => ['required', 'string', 'max:60'],
             'pemateri' => ['nullable', 'string', 'max:120'],
-            'hari' => ['nullable', 'string', 'max:20'],
+            'hari' => ['nullable', 'string', 'max:60'],
             'waktu' => ['nullable', 'string', 'max:120'],
             'lokasi' => ['nullable', 'string', 'max:120'],
             'tanggal' => ['nullable', 'date'],
