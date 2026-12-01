@@ -7146,6 +7146,20 @@ section {
     text-align: center;
 }
 
+.home-contact-title {
+    display: block;
+    margin-bottom: 4px;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.home-contact-text {
+    color: #525252;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 /* Dynamic homepage agenda and weekly study cards */
 .home-agenda {
     padding: 76px 0;
