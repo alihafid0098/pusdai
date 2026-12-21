@@ -67,7 +67,7 @@
             <small>Unggah poster JPG, PNG, atau WEBP. Maksimal 5 MB. Jika dikosongkan, poster lama tetap digunakan.</small>
             @if ($agenda->gambar)
                 <div style="margin-top: 12px">
-                    <img src="{{ asset('storage/' . $agenda->gambar) }}" alt="Poster {{ $agenda->judul }}" style="max-width: 320px; max-height: 360px; object-fit: contain; border-radius: 10px">
+                    <img src="{{ $agenda->gambar_url }}" alt="Poster {{ $agenda->judul }}" style="max-width: 320px; max-height: 360px; object-fit: contain; border-radius: 10px">
                 </div>
             @endif
             @error('gambar') <small class="form-error">{{ $message }}</small> @enderror

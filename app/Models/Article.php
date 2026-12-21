@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MediaStorage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -42,15 +43,7 @@ class Article extends Model
      */
     public function getGambarUrlAttribute(): string
     {
-        if (blank($this->gambar)) {
-            return '';
-        }
-
-        if (str_starts_with($this->gambar, 'images/')) {
-            return asset($this->gambar);
-        }
-
-        return \Illuminate\Support\Facades\Storage::disk('public')->url($this->gambar);
+        return MediaStorage::url($this->gambar);
     }
 
     public function scopeTerbit($query)

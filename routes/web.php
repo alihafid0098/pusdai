@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PusdaiController;
 use App\Http\Controllers\ChatAiController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
@@ -41,14 +42,24 @@ Route::get('/agenda', [PusdaiController::class, 'agenda'])->name('agenda');
 Route::get('/donasi', [PusdaiController::class, 'donasi'])->name('donasi');
 
 Route::get('/kontak', [PusdaiController::class, 'kontak'])->name('kontak');
+Route::post('/kontak', [PusdaiController::class, 'kirimKontak'])
+    ->middleware('throttle:5,1')
+    ->name('kontak.store');
 
 Route::get('/konsultasi', [PusdaiController::class, 'konsultasi'])->name('konsultasi');
+Route::post('/konsultasi', [PusdaiController::class, 'kirimKonsultasi'])
+    ->middleware('throttle:5,1')
+    ->name('konsultasi.store');
 
 Route::get('/faraid', [PusdaiController::class, 'faraid'])->name('faraid');
 
 Route::get('/perpustakaan', [PusdaiController::class, 'perpustakaan'])->name('perpustakaan');
 
 Route::get('/sitemap.xml', [PusdaiController::class, 'sitemap'])->name('sitemap');
+
+Route::get('/media/{path}', [MediaController::class, 'show'])
+    ->where('path', '.*')
+    ->name('media.show');
 
 
 // ADMIN

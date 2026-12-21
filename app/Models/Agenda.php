@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MediaStorage;
 use Illuminate\Database\Eloquent\Model;
 
 class Agenda extends Model
@@ -39,5 +40,10 @@ class Agenda extends Model
     public function scopeTerbit($query)
     {
         return $query->where('is_published', true);
+    }
+
+    public function getGambarUrlAttribute(): string
+    {
+        return MediaStorage::url($this->gambar);
     }
 }

@@ -34,7 +34,7 @@
                         <tr>
                             <td>
                                 @if ($agenda->gambar)
-                                    <img src="{{ asset('storage/' . $agenda->gambar) }}" alt="Poster {{ $agenda->judul }}" style="width: 64px; height: 80px; object-fit: cover; border-radius: 6px">
+                                    <img src="{{ $agenda->gambar_url }}" alt="Poster {{ $agenda->judul }}" style="width: 64px; height: 80px; object-fit: cover; border-radius: 6px">
                                 @else
                                     -
                                 @endif

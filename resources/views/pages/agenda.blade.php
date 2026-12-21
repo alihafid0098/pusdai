@@ -47,7 +47,7 @@
                         <span class="jadwal-hari">{{ $kajian->hari ?: 'Rutin' }}</span>
 
                         @if ($kajian->gambar)
-                            <img class="agenda-poster" src="{{ asset('storage/' . $kajian->gambar) }}" alt="Poster {{ $kajian->judul }}" loading="lazy">
+                            <img class="agenda-poster" src="{{ $kajian->gambar_url }}" alt="Poster {{ $kajian->judul }}" loading="lazy">
                         @endif
 
                         <h3>{{ $kajian->judul }}</h3>
@@ -132,7 +132,7 @@
                         <div class="agenda-content">
 
                             @if ($item->gambar)
-                                <img class="agenda-poster" src="{{ asset('storage/' . $item->gambar) }}" alt="Poster {{ $item->judul }}" loading="lazy">
+                                <img class="agenda-poster" src="{{ $item->gambar_url }}" alt="Poster {{ $item->judul }}" loading="lazy">
                             @endif
 
                             <span class="agenda-category">

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use App\Services\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
 {
@@ -41,7 +41,7 @@ class AnnouncementController extends Controller
         $announcement->update($data);
 
         if (!empty($data['gambar']) && $previousImage) {
-            Storage::disk('public')->delete($previousImage);
+            MediaStorage::delete($previousImage);
         }
 
         return redirect()->route('admin.announcement.index')
@@ -51,7 +51,7 @@ class AnnouncementController extends Controller
     public function destroy(Announcement $announcement)
     {
         if ($announcement->gambar) {
-            Storage::disk('public')->delete($announcement->gambar);
+            MediaStorage::delete($announcement->gambar);
         }
 
         $announcement->delete();
@@ -69,7 +69,7 @@ class AnnouncementController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('announcements', 'public');
+            $data['gambar'] = MediaStorage::store($request->file('gambar'), 'announcements');
         } else {
             unset($data['gambar']);
         }

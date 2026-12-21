@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Gallery;
+use App\Services\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
@@ -30,7 +30,7 @@ class GalleryController extends Controller
             'gambar' => ['required', 'image', 'max:5120'],
         ]);
 
-        $data['gambar'] = $request->file('gambar')->store('galleries', 'public');
+        $data['gambar'] = MediaStorage::store($request->file('gambar'), 'galleries');
         $data['urutan'] = $data['urutan'] ?? 0;
 
         Gallery::create($data);
@@ -54,8 +54,8 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            Storage::disk('public')->delete($gallery->gambar);
-            $data['gambar'] = $request->file('gambar')->store('galleries', 'public');
+            MediaStorage::delete($gallery->gambar);
+            $data['gambar'] = MediaStorage::store($request->file('gambar'), 'galleries');
         }
 
         $gallery->update($data);
@@ -66,7 +66,7 @@ class GalleryController extends Controller
 
     public function destroy(Gallery $gallery)
     {
-        Storage::disk('public')->delete($gallery->gambar);
+        MediaStorage::delete($gallery->gambar);
         $gallery->delete();
 
         return redirect()->route('admin.gallery.index')

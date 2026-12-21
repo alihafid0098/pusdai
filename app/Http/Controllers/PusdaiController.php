@@ -126,9 +126,45 @@ class PusdaiController extends Controller
         return view('pages.kontak');
     }
 
+    public function kirimKontak(\Illuminate\Http\Request $request)
+    {
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150'],
+            'subjek' => ['required', 'string', 'max:150'],
+            'pesan' => ['required', 'string', 'max:2000'],
+        ]);
+
+        \Illuminate\Support\Facades\Log::info('Pesan kontak masuk', [
+            'nama' => $data['nama'],
+            'email' => $data['email'],
+            'subjek' => $data['subjek'],
+        ]);
+
+        return back()->with('status', 'Terima kasih, pesan Anda telah diterima oleh tim PUSDAI Jawa Barat.');
+    }
+
     public function konsultasi()
     {
         return view('pages.konsultasi');
+    }
+
+    public function kirimKonsultasi(\Illuminate\Http\Request $request)
+    {
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150'],
+            'kategori' => ['required', 'string', 'in:fiqih,zakat,keluarga,lainnya'],
+            'pertanyaan' => ['required', 'string', 'max:3000'],
+        ]);
+
+        \Illuminate\Support\Facades\Log::info('Pertanyaan konsultasi masuk', [
+            'nama' => $data['nama'],
+            'email' => $data['email'],
+            'kategori' => $data['kategori'],
+        ]);
+
+        return back()->with('status', 'Pertanyaan konsultasi Anda telah diterima. Tim asatidz/sekretariat PUSDAI akan menindaklanjutinya.');
     }
 
     public function faraid()
@@ -148,6 +184,7 @@ class PusdaiController extends Controller
             'streaming',
             'academy',
             'galeri',
+            'berita',
             'agenda',
             'donasi',
             'kontak',
@@ -161,8 +198,16 @@ class PusdaiController extends Controller
             'lastmod' => now()->toDateString(),
         ]);
 
+        $articles = \App\Models\Article::terbit()
+            ->latest('published_at')
+            ->get(['slug', 'published_at', 'updated_at'])
+            ->map(fn ($article) => [
+                'loc' => route('berita.detail', $article->slug),
+                'lastmod' => ($article->updated_at ?? $article->published_at ?? now())->toDateString(),
+            ]);
+
         return response()
-            ->view('sitemap', ['urls' => $urls])
+            ->view('sitemap', ['urls' => $urls->merge($articles)])
             ->header('Content-Type', 'application/xml');
     }
 

@@ -122,7 +122,23 @@
                     pertanyaan atau kebutuhan informasi Anda.
                 </p>
 
-                <form action="#" method="POST">
+                @if (session('status'))
+                    <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 14px;">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 14px;">
+                        <ul style="margin: 0; padding-left: 18px;">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('kontak.store') }}" method="POST">
 
                     @csrf
 
@@ -137,6 +153,8 @@
                                 type="text"
                                 id="nama"
                                 name="nama"
+                                value="{{ old('nama') }}"
+                                required
                                 placeholder="Masukkan nama Anda"
                             >
                         </div>
@@ -150,6 +168,8 @@
                                 type="email"
                                 id="email"
                                 name="email"
+                                value="{{ old('email') }}"
+                                required
                                 placeholder="Masukkan email Anda"
                             >
                         </div>
@@ -167,6 +187,8 @@
                             type="text"
                             id="subjek"
                             name="subjek"
+                            value="{{ old('subjek') }}"
+                            required
                             placeholder="Subjek pesan"
                         >
 
@@ -183,8 +205,9 @@
                             id="pesan"
                             name="pesan"
                             rows="6"
+                            required
                             placeholder="Tulis pesan Anda..."
-                        ></textarea>
+                        >{{ old('pesan') }}</textarea>
 
                     </div>
 

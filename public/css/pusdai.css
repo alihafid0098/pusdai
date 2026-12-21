@@ -5632,14 +5632,14 @@ body {
 }
 
 .header-logo-box {
-    width: 48px !important;
+    width: auto !important;
     height: 48px !important;
 
     min-width: 48px !important;
 
     display: flex !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
 
     border-radius: 8px !important;
 

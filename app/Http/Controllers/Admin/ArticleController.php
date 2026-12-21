@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Services\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ArticleController extends Controller
@@ -28,7 +28,7 @@ class ArticleController extends Controller
         $data['slug'] = Str::slug($data['judul']).'-'.Str::lower(Str::random(4));
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('articles', 'public');
+            $data['gambar'] = MediaStorage::store($request->file('gambar'), 'articles');
         }
 
         Article::create($data);
@@ -48,14 +48,14 @@ class ArticleController extends Controller
 
         if ($request->hasFile('gambar')) {
             if ($article->gambar) {
-                Storage::disk('public')->delete($article->gambar);
+                MediaStorage::delete($article->gambar);
             }
 
-            $data['gambar'] = $request->file('gambar')->store('articles', 'public');
+            $data['gambar'] = MediaStorage::store($request->file('gambar'), 'articles');
         }
 
         if ($request->boolean('hapus_gambar') && $article->gambar) {
-            Storage::disk('public')->delete($article->gambar);
+            MediaStorage::delete($article->gambar);
             $data['gambar'] = null;
         }
 
@@ -68,7 +68,7 @@ class ArticleController extends Controller
     public function destroy(Article $article)
     {
         if ($article->gambar) {
-            Storage::disk('public')->delete($article->gambar);
+            MediaStorage::delete($article->gambar);
         }
 
         $article->delete();

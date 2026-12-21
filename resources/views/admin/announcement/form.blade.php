@@ -29,7 +29,7 @@
             <input type="file" id="gambar" name="gambar" accept="image/jpeg,image/png,image/webp">
             <small>Format JPG, PNG, atau WEBP. Maksimal 5 MB.</small>
             @if ($announcement->gambar)
-                <img class="announcement-image-preview" src="{{ asset('storage/' . $announcement->gambar) }}" alt="Gambar informasi saat ini">
+                <img class="announcement-image-preview" src="{{ $announcement->gambar_url }}" alt="Gambar informasi saat ini">
             @endif
         </div>
 

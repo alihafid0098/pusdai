@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
+use App\Services\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class AgendaController extends Controller
 {
@@ -41,7 +41,7 @@ class AgendaController extends Controller
         $agenda->update($data);
 
         if ($oldPoster && isset($data['gambar'])) {
-            Storage::disk('public')->delete($oldPoster);
+            MediaStorage::delete($oldPoster);
         }
 
         return redirect()->route('admin.agenda.index')
@@ -51,7 +51,7 @@ class AgendaController extends Controller
     public function destroy(Agenda $agenda)
     {
         if ($agenda->gambar) {
-            Storage::disk('public')->delete($agenda->gambar);
+            MediaStorage::delete($agenda->gambar);
         }
 
         $agenda->delete();
@@ -78,7 +78,7 @@ class AgendaController extends Controller
         $data['is_published'] = $request->boolean('is_published');
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('agenda', 'public');
+            $data['gambar'] = MediaStorage::store($request->file('gambar'), 'agenda');
         }
 
         return $data;

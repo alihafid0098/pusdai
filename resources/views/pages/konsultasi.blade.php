@@ -123,7 +123,23 @@
                     Isi data dan pertanyaan Anda pada formulir berikut.
                 </p>
 
-                <form action="#" method="POST">
+                @if (session('status'))
+                    <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 14px;">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 14px;">
+                        <ul style="margin: 0; padding-left: 18px;">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('konsultasi.store') }}" method="POST">
 
                     @csrf
 
@@ -137,6 +153,8 @@
                             type="text"
                             id="nama"
                             name="nama"
+                            value="{{ old('nama') }}"
+                            required
                             placeholder="Masukkan nama lengkap"
                         >
 
@@ -153,6 +171,8 @@
                             type="email"
                             id="email"
                             name="email"
+                            value="{{ old('email') }}"
+                            required
                             placeholder="Masukkan email"
                         >
 
@@ -168,24 +188,25 @@
                         <select
                             id="kategori"
                             name="kategori"
+                            required
                         >
                             <option value="">
                                 Pilih kategori
                             </option>
 
-                            <option value="fiqih">
+                            <option value="fiqih" @selected(old('kategori') === 'fiqih')>
                                 Fiqih & Ibadah
                             </option>
 
-                            <option value="zakat">
+                            <option value="zakat" @selected(old('kategori') === 'zakat')>
                                 Zakat & Muamalah
                             </option>
 
-                            <option value="keluarga">
+                            <option value="keluarga" @selected(old('kategori') === 'keluarga')>
                                 Keluarga
                             </option>
 
-                            <option value="lainnya">
+                            <option value="lainnya" @selected(old('kategori') === 'lainnya')>
                                 Lainnya
                             </option>
                         </select>
@@ -203,8 +224,9 @@
                             id="pertanyaan"
                             name="pertanyaan"
                             rows="6"
+                            required
                             placeholder="Tuliskan pertanyaan Anda..."
-                        ></textarea>
+                        >{{ old('pertanyaan') }}</textarea>
 
                     </div>
 

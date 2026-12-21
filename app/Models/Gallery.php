@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MediaStorage;
 use Illuminate\Database\Eloquent\Model;
 
 class Gallery extends Model
@@ -10,16 +11,8 @@ class Gallery extends Model
 
     protected $casts = ['urutan' => 'integer'];
 
-    /**
-     * Foto bawaan situs disimpan di public/images, foto unggahan admin
-     * disimpan di storage publik.
-     */
     public function getGambarUrlAttribute(): string
     {
-        if (str_starts_with($this->gambar, 'images/')) {
-            return asset($this->gambar);
-        }
-
-        return \Illuminate\Support\Facades\Storage::disk('public')->url($this->gambar);
+        return MediaStorage::url($this->gambar);
     }
 }

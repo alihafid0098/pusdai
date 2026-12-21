@@ -19,7 +19,9 @@ services:
         value: sqlite
       - key: SESSION_SECURE_COOKIE
         value: "true"
+      - key: APP_TIMEZONE
+        value: Asia/Jakarta
       - key: ADMIN_EMAIL
-        value: admin@pusdai.com
+        value: admin@pusdai.or.id
       - key: ADMIN_PASSWORD
         sync: false

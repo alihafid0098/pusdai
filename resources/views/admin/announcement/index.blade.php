@@ -32,7 +32,7 @@
                         <tr>
                             <td>
                                 @if ($announcement->gambar)
-                                    <img class="announcement-list-image" src="{{ asset('storage/' . $announcement->gambar) }}" alt="">
+                                    <img class="announcement-list-image" src="{{ $announcement->gambar_url }}" alt="">
                                 @else
                                     <span class="admin-hint">—</span>
                                 @endif

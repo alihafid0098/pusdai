@@ -295,7 +295,7 @@
                     @foreach ($agendaBeranda as $kegiatan)
                         <article class="home-agenda-card">
                             @if ($kegiatan->gambar)
-                                <img class="home-agenda-poster" src="{{ asset('storage/' . $kegiatan->gambar) }}" alt="Poster {{ $kegiatan->judul }}" loading="lazy">
+                                <img class="home-agenda-poster" src="{{ $kegiatan->gambar_url }}" alt="Poster {{ $kegiatan->judul }}" loading="lazy">
                             @else
                                 <div class="home-agenda-placeholder"><i data-lucide="calendar-days"></i></div>
                             @endif
@@ -336,7 +336,7 @@
                                 </div>
                             </div>
                             @if ($kajian->gambar)
-                                <img src="{{ asset('storage/' . $kajian->gambar) }}" alt="Poster {{ $kajian->judul }}" loading="lazy">
+                                <img src="{{ $kajian->gambar_url }}" alt="Poster {{ $kajian->judul }}" loading="lazy">
                             @endif
                         </article>
                     @endforeach
