@@ -52,4 +52,20 @@ class ExampleTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('status');
     }
+
+    public function test_admin_login_page_and_dashboard_render_cleanly(): void
+    {
+        $login = $this->get(route('admin.login'));
+        $login->assertStatus(200);
+        $login->assertSee('Masuk Panel Admin');
+
+        $user = \App\Models\User::factory()->create();
+
+        $dashboard = $this->actingAs($user)->get(route('admin.dashboard'));
+        $dashboard->assertStatus(200);
+        $dashboard->assertSee('Pengumuman');
+
+        $announcements = $this->actingAs($user)->get(route('admin.announcement.index'));
+        $announcements->assertStatus(200);
+    }
 }

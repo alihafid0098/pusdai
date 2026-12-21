@@ -82,19 +82,32 @@
         </div>
 
         <a class="admin-shortcut" href="{{ route('admin.agenda.create') }}">
-            <span class="admin-shortcut-icon">＋</span>
+            <span class="admin-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
             <span><strong>Buat kegiatan atau kajian</strong><small>Jadwal, pemateri, dan poster</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="admin-shortcut" href="{{ route('admin.announcement.create') }}">
+            <span class="admin-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </span>
+            <span><strong>Buat pengumuman</strong><small>{{ $totalPengumuman }} pengumuman tersimpan</small></span>
+            <span aria-hidden="true">&rarr;</span>
         </a>
         <a class="admin-shortcut" href="{{ route('admin.article.create') }}">
-            <span class="admin-shortcut-icon">✎</span>
+            <span class="admin-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
             <span><strong>Tulis berita</strong><small>Artikel dan kabar terbaru</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">&rarr;</span>
         </a>
         <a class="admin-shortcut" href="{{ route('admin.gallery.create') }}">
-            <span class="admin-shortcut-icon">▧</span>
+            <span class="admin-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
             <span><strong>Unggah foto galeri</strong><small>Dokumentasi kegiatan PUSDAI</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">&rarr;</span>
         </a>
         <a class="admin-shortcut admin-shortcut-muted" href="{{ route('beranda') }}" target="_blank" rel="noopener">
             <span class="admin-shortcut-icon">↗</span>
